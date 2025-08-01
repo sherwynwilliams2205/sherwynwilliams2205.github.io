@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Williams Capital - Trade Blotter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #FFFFFF;
+            --background-alt: #F8F9FA;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-tertiary: #adb5bd;
+            --border-color: #DEE2E6;
+            --brand-blue: #0D47A1;
+            --brand-blue-light: #E3F2FD;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Source Serif 4', serif;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            background-color: var(--background);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 4px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.2);
+        }
+        .form-textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .label-prompt {
+            font-weight: 400;
+            color: var(--text-tertiary);
+            font-size: 0.9em;
+            margin-left: 8px;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .btn-primary {
+            background-color: var(--brand-blue);
+            color: white;
+            border: 1px solid var(--brand-blue);
+        }
+        .btn-primary:hover {
+            background-color: #0B3A80;
+        }
+        .btn-secondary {
+            background-color: var(--background);
+            color: var(--brand-blue);
+            border: 1px solid var(--brand-blue);
+        }
+        .btn-secondary:hover {
+            background-color: var(--brand-blue-light);
+        }
+        .log-entry {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .log-header {
+            background-color: var(--background-alt);
+            padding: 0.75rem 1.25rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .log-content {
+            padding: 1.25rem;
+        }
+        .log-content p {
+            margin-bottom: 1rem;
+        }
+        .log-content strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .log-content span {
+            color: var(--text-secondary);
+        }
+        .strategy-leg-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .strategy-leg-table th, .strategy-leg-table td {
+            padding: 0.5rem;
+            text-align: left;
+        }
+        .strategy-leg-table td {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <!-- Header -->
+        <header class="border-b-2 border-gray-200 pb-6 mb-10">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <!-- New W&C Logo -->
+                    <svg width="85" height="40" viewBox="0 0 85 40" xmlns="http://www.w3.org/2000/svg" class="mr-4">
+                        <text x="0" y="32" font-family="Source Serif 4, serif" font-size="32" font-weight="700" fill="#0D47A1">W</text>
+                        <text x="32" y="32" font-family="Lato, sans-serif" font-size="30" font-weight="400" fill="#495057">&</text>
+                        <text x="55" y="32" font-family="Source Serif 4, serif" font-size="32" font-weight="700" fill="#0D47A1">C</text>
+                    </svg>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Williams Capital</h1>
+                        <p class="text-gray-500">Trade Blotter & Execution Mandate</p>
+                    </div>
+                </div>
+                <div class="w-1/4">
+                     <input type="text" id="manual-date" name="manual_date" class="form-input text-right" placeholder="">
+                </div>
+            </div>
+        </header>
+
+        <form id="tradingChecklist" class="mb-12">
+
+            <!-- Section 1: Pre-Session SitRep -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2">Pre-Session SitRep</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div><label for="macro_overlay" class="font-semibold whitespace-nowrap">Macro Overlay</label><textarea id="macro_overlay" name="macro_overlay" class="form-textarea mt-1"></textarea></div>
+                    <div><label for="institutional_flow" class="font-semibold whitespace-nowrap">Institutional Flow Analysis</label><textarea id="institutional_flow" name="institutional_flow" class="form-textarea mt-1"></textarea></div>
+                    <div><label for="event_risk" class="font-semibold whitespace-nowrap">Event Risk Calendar</label><textarea id="event_risk" name="event_risk" class="form-textarea mt-1"></textarea></div>
+                    <div><label for="sector_catalysts" class="font-semibold whitespace-nowrap">Sector-Specific Catalysts</label><textarea id="sector_catalysts" name="sector_catalysts" class="form-textarea mt-1"></textarea></div>
+                </div>
+            </section>
+
+            <!-- Section 2: Intraday Tactical Read -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2">Intraday Tactical Read</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                    <div><label for="derivatives_structure" class="font-semibold whitespace-nowrap">Derivatives Structure</label><textarea id="derivatives_structure" name="derivatives_structure" class="form-textarea mt-1"></textarea></div>
+                    <div><label for="market_internals" class="font-semibold whitespace-nowrap">Market Internals</label><textarea id="market_internals" name="market_internals" class="form-textarea mt-1"></textarea></div>
+                    <div class="md:col-span-2"><label for="core_thesis" class="font-semibold whitespace-nowrap">Core Thesis</label><textarea id="core_thesis" name="core_thesis" class="form-textarea mt-1"></textarea></div>
+                </div>
+            </section>
+
+            <!-- Section 3: Trade Execution Mandate -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-4 border-b pb-2">Trade Execution Mandate</h2>
+                <div class="bg-gray-50 p-6 rounded-md border border-gray-200 mb-6">
+                    <div class="mb-6">
+                        <input type="text" name="strategy_name" class="form-input text-lg font-bold" placeholder="">
+                    </div>
+                    <h4 class="font-bold text-lg mb-4 text-gray-600">Strategy Legs</h4>
+                    <div id="strategy-legs-container" class="space-y-3">
+                        <!-- Static 6 legs -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><label class="text-xs text-gray-500">Instrument</label><input type="text" name="leg_instrument_1" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><label class="text-xs text-gray-500">Action</label><input type="text" name="leg_action_1" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><label class="text-xs text-gray-500">Quantity</label><input type="number" name="leg_qty_1" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><label class="text-xs text-gray-500">Price</label><input type="number" name="leg_price_1" class="form-input text-sm p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><input type="text" name="leg_instrument_2" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="text" name="leg_action_2" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="number" name="leg_qty_2" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><input type="number" name="leg_price_2" class="form-input text-sm p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><input type="text" name="leg_instrument_3" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="text" name="leg_action_3" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="number" name="leg_qty_3" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><input type="number" name="leg_price_3" class="form-input text-sm p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><input type="text" name="leg_instrument_4" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="text" name="leg_action_4" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="number" name="leg_qty_4" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><input type="number" name="leg_price_4" class="form-input text-sm p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><input type="text" name="leg_instrument_5" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="text" name="leg_action_5" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="number" name="leg_qty_5" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><input type="number" name="leg_price_5" class="form-input text-sm p-2"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+                            <div class="md:col-span-5"><input type="text" name="leg_instrument_6" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="text" name="leg_action_6" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-2"><input type="number" name="leg_qty_6" class="form-input text-sm p-2"></div>
+                            <div class="md:col-span-3"><input type="number" name="leg_price_6" class="form-input text-sm p-2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div><label for="execution_brief" class="font-semibold whitespace-nowrap">Execution Brief</label><textarea id="execution_brief" name="execution_brief" class="form-textarea mt-1"></textarea></div>
+            </section>
+
+            <!-- Actions -->
+            <div class="text-center mt-8 flex justify-center space-x-4">
+                <button type="button" id="logButton" class="btn btn-primary">Commit to Blotter</button>
+                <button type="reset" class="btn btn-secondary">Clear Mandate</button>
+            </div>
+        </form>
+
+        <!-- Protocol Logs -->
+        <div id="logsSection">
+            <h2 class="text-2xl font-bold mb-4 border-b pb-2">Trade Blotter Logs</h2>
+            <div id="logsContainer" class="space-y-4">
+                <p class="text-gray-500">No entries committed. Complete the mandate and commit to blotter.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('tradingChecklist');
+            const logButton = document.getElementById('logButton');
+            const logsContainer = document.getElementById('logsContainer');
+            const manualDateEl = document.getElementById('manual-date');
+
+            function renderLogs() {
+                const logs = JSON.parse(localStorage.getItem('williamsCapLogsV11')) || [];
+                logsContainer.innerHTML = '';
+                if (logs.length === 0) {
+                    logsContainer.innerHTML = '<p class="text-gray-500">No entries committed. Complete the mandate and commit to blotter.</p>';
+                    return;
+                }
+                
+                logs.reverse().forEach(log => {
+                    const logEl = document.createElement('div');
+                    logEl.className = 'log-entry';
+                    let content = `<div class="log-header">
+                                     <span>${log.timestamp}</span>
+                                     <span class="font-normal text-gray-600">${log.manual_date || ''}</span>
+                                   </div>
+                                   <div class="log-content">`;
+                    
+                    if (log.strategy_name) {
+                        content += `<h3 class="text-xl font-bold mb-4 text-gray-800">${log.strategy_name}</h3>`;
+                    }
+
+                    const fieldMapping = {
+                        macro_overlay: 'Macro Overlay',
+                        institutional_flow: 'Institutional Flow Analysis',
+                        event_risk: 'Event Risk Calendar',
+                        sector_catalysts: 'Sector-Specific Catalysts',
+                        derivatives_structure: 'Derivatives Structure',
+                        market_internals: 'Market Internals',
+                        core_thesis: 'Core Thesis',
+                        execution_brief: 'Execution Brief'
+                    };
+
+                    for (const key in fieldMapping) {
+                        if (log[key]) {
+                            content += `<p><strong>${fieldMapping[key]}</strong> <span>${log[key].replace(/\n/g, '<br>')}</span></p>`;
+                        }
+                    }
+
+                    if (log.legs && log.legs.length > 0) {
+                        content += '<strong class="mt-4">Strategy Legs</strong><table class="strategy-leg-table text-sm w-full mt-2">';
+                        content += '<thead class="bg-gray-100"><tr><th>Instrument</th><th>Action</th><th>Qty</th><th>Price</th></tr></thead><tbody>';
+                        log.legs.forEach(leg => {
+                            content += `<tr><td>${leg.instrument || '-'}</td><td>${leg.action || '-'}</td><td>${leg.qty || '-'}</td><td>${leg.price || '-'}</td></tr>`;
+                        });
+                        content += '</tbody></table>';
+                    }
+
+                    content += `</div>`;
+                    logEl.innerHTML = content;
+                    logsContainer.appendChild(logEl);
+                });
+            }
+
+            logButton.addEventListener('click', function() {
+                const formData = new FormData(form);
+                const logData = {};
+                
+                const legs = [];
+                for (let i = 1; i <= 6; i++) {
+                    const instrument = formData.get(`leg_instrument_${i}`);
+                    if (instrument && instrument.trim() !== '') {
+                        legs.push({
+                            instrument: instrument,
+                            action: formData.get(`leg_action_${i}`),
+                            qty: formData.get(`leg_qty_${i}`),
+                            price: formData.get(`leg_price_${i}`),
+                        });
+                    }
+                }
+                logData.legs = legs;
+
+                const formFields = ['strategy_name', 'macro_overlay', 'institutional_flow', 'event_risk', 'sector_catalysts', 'derivatives_structure', 'market_internals', 'core_thesis', 'execution_brief'];
+                formFields.forEach(key => {
+                    logData[key] = formData.get(key);
+                });
+                
+                logData.manual_date = manualDateEl.value;
+
+                const hasTextData = formFields.some(key => logData[key] && logData[key].trim() !== '') || (logData.manual_date && logData.manual_date.trim() !== '');
+                const hasLegData = logData.legs.length > 0;
+
+                if (!hasTextData && !hasLegData) {
+                    return;
+                }
+
+                logData.timestamp = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+
+                const logs = JSON.parse(localStorage.getItem('williamsCapLogsV11')) || [];
+                logs.push(logData);
+                localStorage.setItem('williamsCapLogsV11', JSON.stringify(logs));
+                
+                renderLogs();
+                form.reset();
+                manualDateEl.value = '';
+            });
+            
+            renderLogs();
+        });
+    </script>
+</body>
+</html>
